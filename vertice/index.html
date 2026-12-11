@@ -960,6 +960,84 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 @media (max-width: 720px) {
   .area-tabela td[data-rotulo]:not(:first-child):not(.area-tabela__acao)::before { content: attr(data-rotulo) ": "; font-weight: 600; color: var(--muted); font-size: .85rem; }
 }
+
+/* ===== Gestão escolar (003) ===== */
+.area-filtros { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 16px; }
+.area-filtros .field { min-width: 220px; margin: 0; }
+.area-nota { color: var(--muted, #4B5B73); font-size: .95rem; margin: 6px 0 12px; }
+.area-topo--mini { margin-bottom: 8px; align-items: center; }
+.area-topo--mini h3 { margin: 0; }
+.area-link { background: none; border: 0; padding: 0; font: inherit; color: var(--blue); text-decoration: underline; cursor: pointer; }
+.select--sm { padding: 6px 10px; font-size: .9rem; min-height: 0; }
+.fq-lista { list-style: none; margin: 0 0 12px; padding: 0; }
+.fq-lista li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.fq-nome { font-weight: 600; }
+.fq-ops { display: flex; flex-wrap: wrap; gap: 6px; }
+.fq-op { position: relative; }
+.fq-op input { position: absolute; opacity: 0; inset: 0; cursor: pointer; }
+.fq-op span { display: inline-block; padding: 6px 12px; border-radius: 999px; border: 1.5px solid #B9C6D8; font-size: .88rem; font-weight: 600; color: var(--ink); }
+.fq-op input:focus-visible + span { outline: 3px solid var(--blue); outline-offset: 2px; }
+.fq-op--presente input:checked + span { background: #DDF3E6; border-color: #1E8E4E; color: #145A32; }
+.fq-op--falta input:checked + span { background: #FBE1E1; border-color: #C62828; color: #8E1C1C; }
+.fq-op--justificada input:checked + span { background: #FFF1D6; border-color: #B7791F; color: #7A4F0E; }
+.graf-barras { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.graf-barras li { display: grid; grid-template-columns: minmax(90px, 1fr) 2fr auto; gap: 10px; align-items: center; font-size: .92rem; }
+.graf-barras__r { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.graf-barras__b { height: 10px; background: #E8EEF7; border-radius: 6px; overflow: hidden; }
+.graf-barras__b span { display: block; height: 100%; background: var(--blue); border-radius: 6px; }
+.graf-barras__n { font-weight: 700; min-width: 2ch; text-align: right; }
+.graf-colunas { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; height: 170px; padding-top: 8px; }
+.graf-colunas__mes { display: flex; flex-direction: column; align-items: center; height: 100%; }
+.graf-colunas__par { flex: 1; width: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 4px; border-bottom: 1px solid var(--line); }
+.graf-col { width: 34%; max-width: 26px; min-height: 2px; border-radius: 5px 5px 0 0; position: relative; }
+.graf-col b { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-size: .75rem; color: var(--ink); }
+.graf-col--pre { background: #8DB8EA; }
+.graf-col--alu { background: var(--navy); }
+.graf-colunas__r { font-size: .8rem; color: var(--muted, #4B5B73); margin-top: 6px; text-transform: capitalize; }
+.graf-legenda { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: .85rem; color: var(--muted, #4B5B73); margin-top: 10px; }
+.graf-legenda span { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-left: 8px; }
+.ev-evento { --ev: #0066CC; --ev-bg: #E3EFFC; }
+.ev-prova { --ev: #C62828; --ev-bg: #FBE1E1; }
+.ev-feriado { --ev: #6B7A90; --ev-bg: #ECEFF3; }
+.ev-atividade { --ev: #1E8E4E; --ev-bg: #DDF3E6; }
+.ev-reposicao { --ev: #B7791F; --ev-bg: #FFF1D6; }
+.ev-ponto { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--ev); flex: none; }
+.cal-barra { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; }
+.cal-nav { display: flex; align-items: center; gap: 8px; }
+.cal-titulo { min-width: 12ch; text-align: center; }
+.cal-leg { display: flex; flex-wrap: wrap; gap: 14px; font-size: .85rem; color: var(--muted, #4B5B73); margin: 0 0 12px; }
+.cal-leg span { display: inline-flex; align-items: center; gap: 6px; }
+.cal-grade { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.cal-cab { padding: 8px; font-size: .8rem; font-weight: 700; text-align: center; background: #F3F6FA; border-bottom: 1px solid var(--line); }
+.cal-dia { min-height: 96px; padding: 4px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.cal-dia:nth-child(7n) { border-right: 0; }
+.cal-dia--fora { background: #FAFBFD; }
+.cal-dia--fora .cal-num { color: #9AA7B8; }
+.cal-num { align-self: flex-start; background: none; border: 0; font: inherit; font-size: .85rem; font-weight: 600; padding: 2px 6px; border-radius: 6px; cursor: pointer; color: var(--ink); }
+.cal-num:hover, .cal-num:focus-visible { background: #E3EFFC; }
+.cal-dia--hoje .cal-num { background: var(--blue); color: #fff; }
+.ev-chip { display: block; width: 100%; text-align: left; border: 0; border-left: 3px solid var(--ev); background: var(--ev-bg); color: var(--ink); font: inherit; font-size: .75rem; padding: 2px 5px; border-radius: 4px; cursor: pointer; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ev-mais { background: none; border: 0; font: inherit; font-size: .75rem; color: var(--blue); cursor: pointer; text-align: left; padding: 0 4px; }
+.cal-semana { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; }
+.cal-semana > li { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding: 12px; border-bottom: 1px solid var(--line); }
+.cal-semana > li:last-child { border-bottom: 0; }
+.cal-semana > li.cal-dia--hoje { background: #F3F8FE; }
+.cal-semana__dia { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.cal-semana__evs { display: grid; gap: 6px; align-content: start; }
+.ev-linha { display: flex; gap: 12px; align-items: center; text-align: left; width: 100%; border: 0; border-left: 4px solid var(--ev); background: var(--ev-bg); border-radius: 8px; padding: 8px 12px; font: inherit; color: var(--ink); cursor: pointer; }
+.ev-linha small { display: block; color: var(--muted, #4B5B73); }
+.ev-linha__h { font-weight: 700; font-size: .85rem; min-width: 84px; }
+.oc-aprendizagem { background: #E3EFFC; color: #0B4A8F; }
+.oc-comportamento { background: #FFF1D6; color: #7A4F0E; }
+.oc-desempenho { background: #DDF3E6; color: #145A32; }
+.oc-geral { background: #ECEFF3; color: #3A4658; }
+.oc-texto { max-width: 340px; }
+@media (max-width: 720px) {
+  .cal-dia { min-height: 64px; }
+  .ev-chip { font-size: 0; height: 6px; padding: 0; border-left: 0; background: var(--ev); }
+  .cal-semana > li { grid-template-columns: 1fr; }
+  .graf-colunas { height: 140px; }
+}
 </style>
 </head>
 <body>
@@ -1633,19 +1711,25 @@ p { margin: 0 0 1em; text-wrap: pretty; }
           <button class="chip" type="button" data-aba="inicio" aria-pressed="true">Visão geral</button>
           <button class="chip" type="button" data-aba="turmas" aria-pressed="false">Turmas</button>
           <button class="chip" type="button" data-aba="alunos" aria-pressed="false">Alunos</button>
+          <button class="chip" type="button" data-aba="frequencia" aria-pressed="false">Frequência</button>
+          <button class="chip" type="button" data-aba="calendario" aria-pressed="false">Calendário</button>
+          <button class="chip" type="button" data-aba="ocorrencias" aria-pressed="false">Ocorrências</button>
           <button class="chip" type="button" data-aba="solicitacoes" aria-pressed="false">Solicitações <span class="area-contagem" data-contagem="solicitacoes" hidden></span></button>
           <button class="chip" type="button" data-aba="nivelamento" aria-pressed="false">Nivelamento <span class="area-contagem" data-contagem="nivelamento" hidden></span></button>
           <button class="chip" type="button" data-aba="avisos" aria-pressed="false">Avisos</button>
-          <button class="chip" type="button" data-aba="prematriculas" aria-pressed="false" data-so-coord hidden>Pré-matrículas <span class="area-contagem" data-contagem="prematriculas" hidden></span></button>
+          <button class="chip" type="button" data-aba="prematriculas" aria-pressed="false" data-so-coord hidden>Matrículas <span class="area-contagem" data-contagem="prematriculas" hidden></span></button>
           <button class="chip" type="button" data-aba="cadastros" aria-pressed="false" data-so-coord hidden>Cadastros</button>
         </nav>
         <div class="admin-status" data-area-status role="status" aria-live="polite"></div>
         <section class="area-painel" data-aba-painel="inicio" aria-label="Visão geral"></section>
         <section class="area-painel" data-aba-painel="turmas" aria-label="Turmas" hidden></section>
         <section class="area-painel" data-aba-painel="alunos" aria-label="Alunos" hidden></section>
+        <section class="area-painel" data-aba-painel="frequencia" aria-label="Frequência" hidden></section>
+        <section class="area-painel" data-aba-painel="calendario" aria-label="Calendário" hidden></section>
+        <section class="area-painel" data-aba-painel="ocorrencias" aria-label="Ocorrências" hidden></section>
         <section class="area-painel" data-aba-painel="solicitacoes" aria-label="Solicitações" hidden></section>
         <section class="area-painel" data-aba-painel="nivelamento" aria-label="Teste de nivelamento" hidden></section>
-        <section class="area-painel" data-aba-painel="prematriculas" aria-label="Pré-matrículas" hidden></section>
+        <section class="area-painel" data-aba-painel="prematriculas" aria-label="Matrículas" hidden></section>
         <section class="area-painel" data-aba-painel="cadastros" aria-label="Cadastros" hidden></section>
         <section class="area-painel" data-aba-painel="avisos" aria-label="Avisos do site" hidden>
           <div class="area-topo">
@@ -2849,7 +2933,7 @@ window.VERTICE_DB = (function () {
     }
     if (error) throw error;
     if (!data) return false;
-    return { id: data.id, nome: data.nome, coordenacao: !!data.coordenacao, email: session.user.email };
+    return { id: data.id, nome: data.nome, coordenacao: true, email: session.user.email };
   }
 
   /* ---------- rotas protegidas ---------- */
@@ -2940,7 +3024,7 @@ window.VERTICE_DB = (function () {
   const btnSair = $('[data-admin-sair]');
 
   function abrirPainel() {
-    $('[data-admin-ola]').textContent = `Olá, ${professor.nome}.` + (professor.coordenacao ? ' Você está com acesso de coordenação.' : '');
+    $('[data-admin-ola]').textContent = `Olá, ${professor.nome}.` + (professor.coordenacao ? ' Você está com acesso completo à gestão da escola.' : '');
     btnNovo.hidden = false;
     btnSair.hidden = false;
     if (editor.hidden) carregarLista();
@@ -3332,11 +3416,11 @@ window.VERTICE_DB = (function () {
     unidade: { nao_iniciada: 'Não iniciada', em_andamento: 'Em andamento', dada: 'Dada' },
     solicitacao: { aberta: 'Aberta', em_andamento: 'Em andamento', respondida: 'Respondida', concluida: 'Concluída' },
     nivel: { nova: 'Novo', em_analise: 'Em análise', indicado: 'Nível indicado', validado: 'Validado' },
-    pre: { nova: 'Nova', em_contato: 'Em contato', aguardando_retorno: 'Aguardando retorno', concluida: 'Concluída', cancelada: 'Cancelada' },
+    pre: { nova: 'Novo contato', em_atendimento: 'Em atendimento', aguardando_confirmacao: 'Aguardando confirmação', matriculado: 'Matriculado', nao_convertido: 'Não convertido' },
     exp: { nenhuma: 'Nunca treinou em escolinha ou clube', escolinha: 'Já treinou em escolinha ou projeto', clube: 'Já jogou por clube ou em competições' }
   };
   const TOM = { aberta: 'tom-alerta', nova: 'tom-alerta', em_andamento: 'tom-info', em_analise: 'tom-info', em_contato: 'tom-info',
-    aguardando_retorno: 'tom-info', respondida: 'tom-ok', indicado: 'tom-ok', dada: 'tom-ok', concluida: 'tom-neutro',
+    aguardando_retorno: 'tom-info', em_atendimento: 'tom-info', aguardando_confirmacao: 'tom-info', matriculado: 'tom-ok', nao_convertido: 'tom-neutro', respondida: 'tom-ok', indicado: 'tom-ok', dada: 'tom-ok', concluida: 'tom-neutro',
     validado: 'tom-neutro', cancelada: 'tom-neutro', nao_iniciada: 'tom-neutro' };
   const selo = (tipo, v) => `<span class="badge selo ${TOM[v] || ''}">${esc(ROTULOS[tipo][v] || v)}</span>`;
 
@@ -3383,7 +3467,11 @@ window.VERTICE_DB = (function () {
       tarefas.professores = ler('professores', 'id,nome,coordenacao,criado_em', [['nome']]);
       tarefas.prematriculas = ler('pre_matriculas', '*', [['criado_em', false]]);
       tarefas.perguntas = ler('nivelamento_perguntas', '*', [['ordem'], ['criado_em']]);
+      tarefas.preHist = ler('pre_matricula_historico', '*', [['criado_em']]);
     }
+    tarefas.frequencias = ler('frequencias', '*', [['data', false]]);
+    tarefas.eventos = ler('eventos', '*', [['data']]);
+    tarefas.ocorrencias = ler('ocorrencias', '*', [['data', false]]);
     const chaves = Object.keys(tarefas);
     const res = await Promise.allSettled(chaves.map(k => tarefas[k]));
     const novo = {};
@@ -3400,11 +3488,8 @@ window.VERTICE_DB = (function () {
 
   /* ---------- derivados ---------- */
   const minhasTurmaIds = () => new Set(S.vinculos.filter(v => v.professor_id === eu.id).map(v => v.turma_id));
-  const turmasDoPainel = () => {
-    const ids = minhasTurmaIds();
-    const minhas = S.turmas.filter(t => ids.has(t.id));
-    return (minhas.length || !eu.coordenacao) ? minhas : S.turmas;
-  };
+  // acesso único: a equipe toda vê todas as turmas; o professor da turma serve para identificação
+  const turmasDoPainel = () => S.turmas;
   const turma = (id) => S.turmas.find(t => t.id === id);
   const livro = (id) => S.livros.find(l => l.id === id);
   const professorNome = (id) => (S.professores.find(p => p.id === id) || {}).nome || '—';
@@ -3478,7 +3563,7 @@ window.VERTICE_DB = (function () {
       return;
     }
     ({ inicio: vInicio, turmas: vTurmas, alunos: vAlunos, solicitacoes: vSolicitacoes, nivelamento: vNivelamento,
-       prematriculas: vPrematriculas, cadastros: vCadastros })[aba](alvo);
+       prematriculas: vPrematriculas, cadastros: vCadastros, frequencia: vFrequencia, calendario: vCalendario, ocorrencias: vOcorrencias })[aba](alvo);
     rotularTabelas(alvo);
   }
   // No celular as tabelas viram cartões: cada célula ganha o nome da coluna
@@ -3494,24 +3579,9 @@ window.VERTICE_DB = (function () {
   /* ---------- VISÃO GERAL ---------- */
   function vInicio(el) {
     const ts = turmasDoPainel();
-    const proprias = minhasTurmaIds().size > 0;
-    const nAlunos = ts.reduce((n, t) => n + alunosDa(t.id).length, 0);
-    const pend = minhasSolicitacoesPendentes();
-    const cards = [
-      ['Turmas', ts.length, proprias || !eu.coordenacao ? 'vinculadas a você' : 'todas as turmas', 'turmas'],
-      ['Alunos', nAlunos, 'nas turmas', 'alunos'],
-      ['Solicitações', pend.length, 'aguardando você', 'solicitacoes'],
-      ['Testes', testesParaAnalisar().length, 'para analisar', 'nivelamento']
-    ];
-    if (eu.coordenacao) {
-      cards.push(['Para validar', testesParaValidar().length, 'níveis indicados', 'nivelamento']);
-      cards.push(['Pré-matrículas', preNovas().length, 'novas', 'prematriculas']);
-    }
-    const aulas = proximasAulas(ts.filter(t => t.ativa));
-    el.innerHTML = topo('Visão geral', proprias || !eu.coordenacao ? 'Sua rotina em um só lugar.' : 'Você ainda não está vinculado a turmas; mostrando todas as turmas da academia.') + `
-      <div class="area-indicadores">${cards.map(([r, n, s, a]) => `
-        <button class="area-ind" type="button" data-ir="${a}"><span class="area-ind__n">${n}</span><span class="area-ind__r">${r}</span><span class="area-ind__s">${s}</span></button>`).join('')}
-      </div>
+        const aulas = proximasAulas(ts.filter(t => t.ativa));
+    el.innerHTML = topo('Visão geral', 'Os números da escola, com dados reais do banco.') + `
+      ${gestaoHTML()}
       <div class="area-grade">
         <div class="area-bloco">
           <h3>Próximas aulas</h3>
@@ -3871,8 +3941,8 @@ window.VERTICE_DB = (function () {
   function vPrematriculas(el) {
     const f = filtros.preStatus;
     const ps = S.prematriculas || [];
-    const lista = ps.filter(p => f === 'todas' ? true : f === 'pendentes' ? !['concluida', 'cancelada'].includes(p.status) : p.status === f);
-    el.innerHTML = topo('Pré-matrículas', 'Enviadas pelo formulário de pré-inscrição do site. É só um cadastro de interesse: não gera matrícula nem cobrança.') + `
+    const lista = ps.filter(p => f === 'todas' ? true : f === 'pendentes' ? prePendente(p) : p.status === f);
+    el.innerHTML = topo('Matrículas', 'Interessados e pré-matrículas recebidas pelo site. Acompanhe o atendimento, registre observações e converta em aluno quando a matrícula for confirmada.') + `
       ${chipsFiltro('preStatus', [['pendentes', 'Pendentes'], ...Object.entries(ROTULOS.pre), ['todas', 'Todas']])}
       ${lista.length ? `<div class="area-tabela-wrap"><table class="area-tabela">
         <thead><tr><th scope="col">Atleta</th><th scope="col">Idade</th><th scope="col">Modalidade</th><th scope="col">Recebida</th><th scope="col">Status</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
@@ -3899,12 +3969,13 @@ window.VERTICE_DB = (function () {
         <div><dt>Contato</dt><dd>${esc(p.telefone)}${p.email ? '<br>' + esc(p.email) : ''}</dd></div>
         <div class="area-ficha__largo"><dt>Observações</dt><dd class="area-texto">${esc(p.observacoes || '—')}</dd></div>
       </dl>
-      <h3 class="area-sub">Atualizações</h3>
+      ${matriculaExtraHTML(p)}
+      <h3 class="area-sub">Observações registradas</h3>
       <div data-notas>${carregando()}</div>
       <form class="form area-form" data-form-pre novalidate>
         <div class="field"><label for="pre-status">Status</label>
           <select class="select" id="pre-status">${Object.entries(ROTULOS.pre).map(([v, r]) => `<option value="${v}" ${p.status === v ? 'selected' : ''}>${r}</option>`).join('')}</select></div>
-        <div class="field"><label for="pre-nota">Registro do contato<span class="req" aria-hidden="true">*</span></label>
+        <div class="field"><label for="pre-nota">Observação<span class="req" aria-hidden="true">*</span></label>
           <textarea class="textarea" id="pre-nota" maxlength="2000" placeholder="Ex.: liguei para o responsável e combinei a visita." aria-describedby="pre-nota-erro"></textarea>
           <p class="field__error" id="pre-nota-erro"></p></div>
         <div class="form-alert form-alert--error" data-form-erro role="alert" hidden></div>
@@ -3913,6 +3984,8 @@ window.VERTICE_DB = (function () {
           <button class="btn btn--blue" type="submit">Registrar atualização</button>
         </div>
       </form>`);
+    ligarConversao(p);
+    $$('[data-aluno]', dlg).forEach(b => b.addEventListener('click', () => { const a = S.alunos.find(x => x.id === b.dataset.aluno); dlg.close(); fichaAluno(a); }));
     const form = $('[data-form-pre]', dlg);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -3928,6 +4001,7 @@ window.VERTICE_DB = (function () {
         }
         const { error } = await db.from('pre_matricula_notas').insert({ pre_matricula_id: p.id, texto, status_registrado: st });
         if (error) throw error;
+        if (st !== p.status || true) { try { S.preHist = await ler('pre_matricula_historico', '*', [['criado_em']]); } catch (e) { /* segue */ } }
         avisoOk('Atualização registrada.');
         abrirPre(p.id); desenhar();
       });
@@ -4221,6 +4295,348 @@ window.VERTICE_DB = (function () {
     });
   }
 
+  /* ==========================================================
+     GESTÃO ESCOLAR (003): indicadores, frequência, calendário,
+     matrículas e ocorrências. Acesso único: toda a equipe logada.
+     ========================================================== */
+  const ROT_FREQ = { presente: 'Presente', falta: 'Falta', justificada: 'Falta justificada' };
+  const ROT_EV = { evento: 'Evento', prova: 'Prova', feriado: 'Feriado', atividade: 'Atividade', reposicao: 'Reposição de aula' };
+  const ROT_OC = { aprendizagem: 'Aprendizagem', comportamento: 'Comportamento', desempenho: 'Desempenho', geral: 'Observação geral' };
+  const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  const isoDe = (d) => { const x = new Date(d); x.setMinutes(x.getMinutes() - x.getTimezoneOffset()); return x.toISOString().slice(0, 10); };
+  const alunoNome = (id) => (S.alunos.find(a => a.id === id) || {}).nome || 'Aluno removido';
+  const turmaNome = (id) => (turma(id) || {}).nome || '—';
+  const taxa = (regs) => { const v = regs.filter(r => r.situacao); return v.length ? Math.round(v.filter(r => r.situacao === 'presente').length * 100 / v.length) : null; };
+  const pct = (n) => n === null || n === undefined ? '—' : n + '%';
+  const prePendente = (p) => !['matriculado', 'nao_convertido'].includes(p.status);
+
+  /* ---------- INDICADORES (início) ---------- */
+  function gestaoHTML() {
+    const alunosAtivos = S.alunos.filter(a => a.ativo);
+    const turmasAtivas = S.turmas.filter(t => t.ativa);
+    const pend = (S.prematriculas || []).filter(prePendente);
+    const freqMedia = taxa(S.frequencias || []);
+    const hoje = hojeISO();
+    const proximos = (S.eventos || []).filter(e => e.data >= hoje).sort((a, b) => (a.data + (a.hora_inicio || '')).localeCompare(b.data + (b.hora_inicio || ''))).slice(0, 5);
+    const porTurma = turmasAtivas.map(t => ({ t, n: alunosDa(t.id).length })).sort((a, b) => b.n - a.n);
+    const maxT = Math.max(1, ...porTurma.map(x => x.n));
+    // evolução: últimos 6 meses (pré-matrículas recebidas x alunos cadastrados)
+    const meses = [];
+    const base = new Date(); base.setDate(1);
+    for (let i = 5; i >= 0; i--) { const d = new Date(base.getFullYear(), base.getMonth() - i, 1); meses.push({ k: d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0'), r: MESES[d.getMonth()].slice(0, 3) }); }
+    const conta = (lista, campo) => meses.map(m => lista.filter(x => String(x[campo] || '').slice(0, 7) === m.k).length);
+    const recebidas = conta(S.prematriculas || [], 'criado_em');
+    const novosAlunos = conta(S.alunos, 'criado_em');
+    const maxM = Math.max(1, ...recebidas, ...novosAlunos);
+    const cards = [
+      ['Alunos ativos', alunosAtivos.length, 'alunos'],
+      ['Turmas ativas', turmasAtivas.length, 'turmas'],
+      ['Professores', (S.professores || []).length, 'cadastros'],
+      ['Pré-matrículas pendentes', pend.length, 'prematriculas'],
+      ['Frequência média', pct(freqMedia), 'frequencia']
+    ];
+    return `
+      <div class="area-indicadores">${cards.map(([r, n, a]) => `
+        <button class="area-ind" type="button" data-ir="${a}"><span class="area-ind__n">${n}</span><span class="area-ind__r">${r}</span></button>`).join('')}
+      </div>
+      <div class="area-grade">
+        <div class="area-bloco">
+          <h3>Próximos eventos do calendário</h3>
+          ${proximos.length ? `<ul class="area-lista">${proximos.map(e => `
+            <li><button class="area-item" type="button" data-ev="${esc(e.id)}">
+              <span class="area-item__quando"><b>${dataBR(e.data)}</b>${e.hora_inicio ? hora(e.hora_inicio) : 'dia todo'}</span>
+              <span class="area-item__txt"><strong>${esc(e.titulo)}</strong><small>${ROT_EV[e.tipo]}${e.turma_id ? ' · ' + esc(turmaNome(e.turma_id)) : ''}</small></span>
+              <span class="ev-ponto ev-${e.tipo}" aria-hidden="true"></span>
+            </button></li>`).join('')}</ul>` : vazio('Nenhum evento futuro no calendário.')}
+        </div>
+        <div class="area-bloco">
+          <h3>Alunos por turma</h3>
+          ${porTurma.length ? `<ul class="graf-barras">${porTurma.map(x => `
+            <li><span class="graf-barras__r">${esc(x.t.nome)}</span><span class="graf-barras__b"><span style="width:${Math.round(x.n * 100 / maxT)}%"></span></span><span class="graf-barras__n">${x.n}</span></li>`).join('')}</ul>` : vazio('Nenhuma turma ativa.')}
+        </div>
+      </div>
+      <div class="area-bloco">
+        <h3>Evolução das matrículas (últimos 6 meses)</h3>
+        <div class="graf-colunas" role="img" aria-label="${meses.map((m, i) => `${m.r}: ${recebidas[i]} pré-matrículas, ${novosAlunos[i]} alunos cadastrados`).join('; ')}">
+          ${meses.map((m, i) => `<div class="graf-colunas__mes">
+            <div class="graf-colunas__par">
+              <span class="graf-col graf-col--pre" style="height:${Math.round(recebidas[i] * 100 / maxM)}%"><b>${recebidas[i] || ''}</b></span>
+              <span class="graf-col graf-col--alu" style="height:${Math.round(novosAlunos[i] * 100 / maxM)}%"><b>${novosAlunos[i] || ''}</b></span>
+            </div><span class="graf-colunas__r">${m.r}</span></div>`).join('')}
+        </div>
+        <p class="graf-legenda"><span class="graf-col--pre"></span> Pré-matrículas recebidas <span class="graf-col--alu"></span> Alunos cadastrados</p>
+      </div>`;
+  }
+
+  /* ---------- FREQUÊNCIA ---------- */
+  const freqSel = { turma: '', data: '' };
+  function vFrequencia(el) {
+    const ts = S.turmas.filter(t => t.ativa);
+    if (!freqSel.turma || !turma(freqSel.turma)) freqSel.turma = (ts[0] || {}).id || '';
+    if (!freqSel.data) freqSel.data = hojeISO();
+    const t = turma(freqSel.turma);
+    const alunos = t ? alunosDa(t.id) : [];
+    const regsDia = (S.frequencias || []).filter(r => r.turma_id === freqSel.turma && r.data === freqSel.data);
+    const regsTurma = (S.frequencias || []).filter(r => r.turma_id === freqSel.turma);
+    const datas = [...new Set(regsTurma.map(r => r.data))].sort().reverse();
+    el.innerHTML = topo('Frequência', 'Escolha a turma e a data, marque a situação de cada aluno e salve. Para corrigir um dia anterior, é só escolher a data.') + `
+      <div class="area-filtros">
+        <div class="field"><label for="fq-turma">Turma</label><select class="select" id="fq-turma" data-fq="turma">${ts.map(x => `<option value="${esc(x.id)}" ${x.id === freqSel.turma ? 'selected' : ''}>${esc(x.nome)}</option>`).join('')}</select></div>
+        <div class="field"><label for="fq-data">Data</label><input class="input" type="date" id="fq-data" data-fq="data" value="${esc(freqSel.data)}" max="${hojeISO()}"></div>
+      </div>
+      ${!t ? vazio('Cadastre uma turma ativa para registrar frequência.') : !alunos.length ? vazio('Esta turma ainda não tem alunos ativos.') : `
+      <form class="area-bloco" data-form-freq novalidate>
+        <div class="area-topo area-topo--mini"><h3>${esc(t.nome)} · ${dataBR(freqSel.data)}</h3>
+          <button class="btn btn--outline btn--sm" type="button" data-fq-todos>Marcar todos presentes</button></div>
+        ${regsDia.length ? '<p class="area-nota">Já existe registro para este dia. Ao salvar, ele é atualizado.</p>' : ''}
+        <ul class="fq-lista">${alunos.map(a => { const r = regsDia.find(x => x.aluno_id === a.id); return `
+          <li><span class="fq-nome">${esc(a.nome)}</span>
+            <span class="fq-ops" role="radiogroup" aria-label="Situação de ${esc(a.nome)}">${Object.entries(ROT_FREQ).map(([v, rr]) => `
+              <label class="fq-op fq-op--${v}"><input type="radio" name="fq-${esc(a.id)}" value="${v}" ${r && r.situacao === v ? 'checked' : ''}><span>${rr}</span></label>`).join('')}
+            </span></li>`; }).join('')}</ul>
+        <div class="form-alert form-alert--error" data-form-erro role="alert" hidden></div>
+        <div class="admin-modal__botoes"><button class="btn btn--blue" type="submit">Salvar frequência</button></div>
+      </form>
+      <div class="area-bloco">
+        <h3>Indicadores da turma</h3>
+        <p class="area-nota">Frequência da turma: <strong>${pct(taxa(regsTurma))}</strong> em ${datas.length} ${datas.length === 1 ? 'aula registrada' : 'aulas registradas'}.</p>
+        <div class="area-tabela-wrap"><table class="area-tabela">
+          <thead><tr><th scope="col">Aluno</th><th scope="col">Presenças</th><th scope="col">Faltas</th><th scope="col">Justificadas</th><th scope="col">Frequência</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+          <tbody>${alunos.map(a => { const rs = regsTurma.filter(r => r.aluno_id === a.id); const c = (s) => rs.filter(r => r.situacao === s).length; return `<tr>
+            <td><strong>${esc(a.nome)}</strong></td><td>${c('presente')}</td><td>${c('falta')}</td><td>${c('justificada')}</td><td>${pct(taxa(rs))}</td>
+            <td class="area-tabela__acao"><button class="btn btn--outline btn--sm" type="button" data-fq-hist="${esc(a.id)}">Histórico</button></td></tr>`; }).join('')}</tbody></table></div>
+      </div>`}`;
+  }
+  async function salvarFrequencia(form) {
+    const alunos = alunosDa(freqSel.turma);
+    const linhas = alunos.map(a => { const r = $(`[name="fq-${a.id}"]:checked`, form); return r ? { aluno_id: a.id, turma_id: freqSel.turma, data: freqSel.data, situacao: r.value } : null; }).filter(Boolean);
+    if (!linhas.length) { P().alerta($('[data-form-erro]', form), null, 'Marque a situação de pelo menos um aluno.'); return; }
+    await ocupado(form, async () => {
+      const { data, error } = await db.from('frequencias').upsert(linhas, { onConflict: 'aluno_id,turma_id,data' }).select();
+      if (error) throw error;
+      const chave = (r) => r.aluno_id + r.turma_id + r.data;
+      const novos = new Map(data.map(r => [chave(r), r]));
+      S.frequencias = S.frequencias.filter(r => !novos.has(chave(r))).concat(data);
+      avisoOk(`Frequência de ${dataBR(freqSel.data)} salva (${data.length} ${data.length === 1 ? 'aluno' : 'alunos'}).`);
+      desenhar();
+    });
+  }
+  function historicoFrequencia(alunoId) {
+    const a = S.alunos.find(x => x.id === alunoId);
+    if (!a) return;
+    const rs = (S.frequencias || []).filter(r => r.aluno_id === alunoId).sort((x, y) => y.data.localeCompare(x.data));
+    abrirDialogo('Frequência · ' + esc(a.nome), `
+      <p class="area-nota">Frequência geral: <strong>${pct(taxa(rs))}</strong> · ${rs.length} ${rs.length === 1 ? 'registro' : 'registros'}</p>
+      ${rs.length ? `<div class="area-tabela-wrap"><table class="area-tabela"><thead><tr><th scope="col">Data</th><th scope="col">Turma</th><th scope="col">Situação</th></tr></thead>
+      <tbody>${rs.map(r => `<tr><td>${dataBR(r.data)}</td><td>${esc(turmaNome(r.turma_id))}</td>
+        <td><select class="select select--sm" data-fq-corrigir="${r.id}" aria-label="Situação em ${dataBR(r.data)}">${Object.entries(ROT_FREQ).map(([v, rr]) => `<option value="${v}" ${r.situacao === v ? 'selected' : ''}>${rr}</option>`).join('')}</select></td></tr>`).join('')}</tbody></table></div>` : vazio('Nenhum registro de frequência ainda.')}
+      <div class="form-alert form-alert--error" data-form-erro role="alert" hidden></div>`);
+    rotularTabelas($('[data-dlg-corpo]', dlg));
+    $$('[data-fq-corrigir]', dlg).forEach(sel => sel.addEventListener('change', async () => {
+      const id = Number(sel.dataset.fqCorrigir);
+      sel.disabled = true;
+      const { data, error } = await db.from('frequencias').update({ situacao: sel.value }).eq('id', id).select().single();
+      sel.disabled = false;
+      if (error) return P().alerta($('[data-form-erro]', dlg), null, P().traduzErro(error));
+      const i = S.frequencias.findIndex(r => r.id === id); if (i >= 0) S.frequencias[i] = data;
+      avisoOk('Registro de frequência corrigido.');
+      desenhar();
+    }));
+  }
+
+  /* ---------- CALENDÁRIO ---------- */
+  const cal = { modo: 'mes', ref: null };
+  function vCalendario(el) {
+    if (!cal.ref) { const h = new Date(); cal.ref = new Date(h.getFullYear(), h.getMonth(), h.getDate()); }
+    const evs = S.eventos || [];
+    const doDia = (iso) => evs.filter(e => e.data === iso).sort((a, b) => (a.hora_inicio || '').localeCompare(b.hora_inicio || ''));
+    const hoje = hojeISO();
+    const chip = (e) => `<button class="ev-chip ev-${e.tipo}" type="button" data-ev="${esc(e.id)}" title="${esc(ROT_EV[e.tipo] + ': ' + e.titulo)}">${e.hora_inicio ? `<b>${hora(e.hora_inicio)}</b> ` : ''}${esc(e.titulo)}</button>`;
+    let titulo, corpo;
+    if (cal.modo === 'mes') {
+      const y = cal.ref.getFullYear(), m = cal.ref.getMonth();
+      titulo = MESES[m].replace(/^./, c => c.toUpperCase()) + ' de ' + y;
+      const ini = new Date(y, m, 1 - new Date(y, m, 1).getDay());
+      const dias = Array.from({ length: 42 }, (_, i) => new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i));
+      const semanas = dias[35].getMonth() !== m ? dias.slice(0, 35) : dias;
+      corpo = `<div class="cal-grade" role="grid" aria-label="${titulo}">
+        ${DIAS.map(d => `<div class="cal-cab" role="columnheader">${d}</div>`).join('')}
+        ${semanas.map(d => { const iso = isoDe(d); const es = doDia(iso); return `<div class="cal-dia${d.getMonth() !== m ? ' cal-dia--fora' : ''}${iso === hoje ? ' cal-dia--hoje' : ''}" role="gridcell">
+          <button class="cal-num" type="button" data-cal-novo="${iso}" aria-label="Novo evento em ${dataBR(iso)}">${d.getDate()}</button>
+          ${es.slice(0, 3).map(chip).join('')}${es.length > 3 ? `<button class="ev-mais" type="button" data-cal-semana="${iso}">+${es.length - 3}</button>` : ''}</div>`; }).join('')}
+      </div>`;
+    } else {
+      const ini = new Date(cal.ref.getFullYear(), cal.ref.getMonth(), cal.ref.getDate() - cal.ref.getDay());
+      const dias = Array.from({ length: 7 }, (_, i) => new Date(ini.getFullYear(), ini.getMonth(), ini.getDate() + i));
+      titulo = 'Semana de ' + dataBR(isoDe(dias[0])) + ' a ' + dataBR(isoDe(dias[6]));
+      corpo = `<ul class="cal-semana">${dias.map(d => { const iso = isoDe(d); const es = doDia(iso); return `<li class="${iso === hoje ? 'cal-dia--hoje' : ''}">
+        <div class="cal-semana__dia"><b>${DIAS[d.getDay()]}</b><span>${dataBR(iso).slice(0, 5)}</span><button class="btn btn--outline btn--sm" type="button" data-cal-novo="${iso}">+ Evento</button></div>
+        <div class="cal-semana__evs">${es.length ? es.map(e => `<button class="ev-linha ev-${e.tipo}" type="button" data-ev="${esc(e.id)}">
+          <span class="ev-linha__h">${e.hora_inicio ? hora(e.hora_inicio) + (e.hora_fim ? '–' + hora(e.hora_fim) : '') : 'Dia todo'}</span>
+          <span><strong>${esc(e.titulo)}</strong><small>${ROT_EV[e.tipo]}${e.turma_id ? ' · ' + esc(turmaNome(e.turma_id)) : ''}${e.professor_id ? ' · ' + esc(professorNome(e.professor_id)) : ''}</small></span></button>`).join('') : '<span class="area-nota">Sem eventos</span>'}</div></li>`; }).join('')}</ul>`;
+    }
+    el.innerHTML = topo('Calendário', 'Eventos, provas, feriados, atividades e reposições de aula.', `<button class="btn btn--blue btn--sm" type="button" data-cal-novo="${hoje}">Novo evento</button>`) + `
+      <div class="cal-barra">
+        <div class="cal-nav"><button class="btn btn--outline btn--sm" type="button" data-cal-mover="-1" aria-label="Anterior">‹</button>
+          <strong class="cal-titulo">${titulo}</strong>
+          <button class="btn btn--outline btn--sm" type="button" data-cal-mover="1" aria-label="Próximo">›</button>
+          <button class="btn btn--outline btn--sm" type="button" data-cal-hoje>Hoje</button></div>
+        <div class="chips area-chips" role="group" aria-label="Visualização">
+          <button class="chip" type="button" data-cal-modo="mes" aria-pressed="${cal.modo === 'mes'}">Mês</button>
+          <button class="chip" type="button" data-cal-modo="semana" aria-pressed="${cal.modo === 'semana'}">Semana</button></div>
+      </div>
+      <p class="cal-leg">${Object.entries(ROT_EV).map(([k, r]) => `<span><i class="ev-ponto ev-${k}"></i>${r}</span>`).join('')}</p>
+      ${corpo}`;
+  }
+  function moverCalendario(n) {
+    const r = cal.ref;
+    cal.ref = cal.modo === 'mes' ? new Date(r.getFullYear(), r.getMonth() + n, 1) : new Date(r.getFullYear(), r.getMonth(), r.getDate() + 7 * n);
+    desenhar();
+  }
+  function abrirEvento(id, dataPadrao) {
+    const e = id ? (S.eventos || []).find(x => x.id === id) : null;
+    if (id && !e) return;
+    const campos = [
+      { n: 'titulo', r: 'Título', t: 'texto', obr: true, max: 140 },
+      { n: 'tipo', r: 'Tipo', t: 'select', obr: true, ops: () => Object.entries(ROT_EV), meia: true },
+      { n: 'data', r: 'Data', t: 'data', obr: true, meia: true },
+      { n: 'hora_inicio', r: 'Início', t: 'hora', meia: true, dica: 'Deixe em branco para o dia todo.' },
+      { n: 'hora_fim', r: 'Fim', t: 'hora', meia: true },
+      { n: 'turma_id', r: 'Turma', t: 'select', ops: () => S.turmas.map(t => [t.id, t.nome]), vazio: 'Todas / nenhuma', meia: true },
+      { n: 'professor_id', r: 'Professor responsável', t: 'select', ops: () => (S.professores || []).map(p => [p.id, p.nome]), vazio: 'Nenhum', meia: true },
+      { n: 'descricao', r: 'Descrição', t: 'area', max: 1000 }
+    ];
+    const val = e || { tipo: 'evento', data: dataPadrao || hojeISO() };
+    abrirDialogo(e ? 'Editar evento' : 'Novo evento', `<form class="form area-form area-form--grade" data-form-ev novalidate>
+      ${campos.map(c => campoHTML(c, val[c.n])).join('')}
+      <div class="form-alert form-alert--error" data-form-erro role="alert" hidden></div>
+      <div class="admin-modal__botoes" style="margin-top:0">${e ? '<button class="btn btn--danger" type="button" data-ev-apagar>Excluir</button>' : ''}
+        <button class="btn btn--outline" type="button" data-dlg-fechar>Cancelar</button><button class="btn btn--blue" type="submit">${e ? 'Salvar alterações' : 'Criar evento'}</button></div></form>`);
+    const form = $('[data-form-ev]', dlg);
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const v = lerCampos(form, campos);
+      if (!validarCampos(form, campos, v)) return;
+      if (v.hora_inicio && v.hora_fim && v.hora_fim < v.hora_inicio) { P().campoErro('cf-hora_fim', 'O fim precisa ser depois do início.'); return; }
+      await ocupado(form, async () => {
+        const q = e ? db.from('eventos').update(v).eq('id', e.id) : db.from('eventos').insert(v);
+        const { data, error } = await q.select().single();
+        if (error) throw error;
+        if (e) Object.assign(e, data); else S.eventos.push(data);
+        dlg.close(); avisoOk(e ? 'Evento atualizado.' : 'Evento criado.');
+        const d = new Date(data.data + 'T12:00:00'); cal.ref = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+        desenhar();
+      });
+    });
+    const ap = $('[data-ev-apagar]', dlg);
+    if (ap) ap.addEventListener('click', async () => {
+      dlg.close();
+      if (!await P().confirmar({ titulo: 'Excluir este evento?', texto: `"${e.titulo}" sai do calendário. Não dá para desfazer.`, botao: 'Excluir evento' })) return;
+      const { error } = await db.from('eventos').delete().eq('id', e.id);
+      if (error) return P().alerta(statusEl, 'erro', P().traduzErro(error));
+      S.eventos = S.eventos.filter(x => x.id !== e.id);
+      avisoOk('Evento excluído.'); desenhar();
+    });
+  }
+
+  /* ---------- OCORRÊNCIAS ---------- */
+  const ocSel = { aluno: '', cat: 'todas' };
+  function vOcorrencias(el) {
+    const os = (S.ocorrencias || []).filter(o => (!ocSel.aluno || o.aluno_id === ocSel.aluno) && (ocSel.cat === 'todas' || o.categoria === ocSel.cat))
+      .sort((a, b) => (b.data + b.criado_em).localeCompare(a.data + a.criado_em));
+    el.innerHTML = topo('Ocorrências', 'Registros sobre os alunos. Ficam visíveis só para a equipe logada.', '<button class="btn btn--blue btn--sm" type="button" data-oc-nova>Nova ocorrência</button>') + `
+      <div class="area-filtros">
+        <div class="field"><label for="oc-aluno">Aluno</label><select class="select" id="oc-aluno" data-oc-filtro><option value="">Todos os alunos</option>${S.alunos.map(a => `<option value="${esc(a.id)}" ${a.id === ocSel.aluno ? 'selected' : ''}>${esc(a.nome)}</option>`).join('')}</select></div>
+      </div>
+      <div class="chips area-chips" role="group" aria-label="Filtrar por categoria">${[['todas', 'Todas'], ...Object.entries(ROT_OC)].map(([v, r]) => `<button class="chip" type="button" data-oc-cat="${v}" aria-pressed="${ocSel.cat === v}">${r}</button>`).join('')}</div>
+      ${os.length ? `<div class="area-tabela-wrap"><table class="area-tabela">
+        <thead><tr><th scope="col">Data</th><th scope="col">Aluno</th><th scope="col">Categoria</th><th scope="col">Registro</th><th scope="col">Responsável</th><th scope="col"><span class="sr-only">Ações</span></th></tr></thead>
+        <tbody>${os.map(o => `<tr>
+          <td>${dataBR(o.data)}</td><td><strong>${esc(alunoNome(o.aluno_id))}</strong>${o.turma_id ? `<small class="area-sub-linha">${esc(turmaNome(o.turma_id))}</small>` : ''}</td>
+          <td><span class="badge selo oc-${o.categoria}">${ROT_OC[o.categoria]}</span></td>
+          <td class="oc-texto">${esc(o.texto.length > 120 ? o.texto.slice(0, 120) + '…' : o.texto)}</td>
+          <td>${esc(professorNome(o.registrado_por))}</td>
+          <td class="area-tabela__acao"><button class="btn btn--outline btn--sm" type="button" data-oc="${esc(o.id)}">Abrir</button></td></tr>`).join('')}</tbody></table></div>`
+        : vazio((S.ocorrencias || []).length ? 'Nenhuma ocorrência com esse filtro.' : 'Nenhuma ocorrência registrada ainda.')}`;
+  }
+  function abrirOcorrencia(id) {
+    const o = id ? (S.ocorrencias || []).find(x => x.id === id) : null;
+    if (id && !o) return;
+    const campos = [
+      { n: 'aluno_id', r: 'Aluno', t: 'select', obr: true, ops: () => S.alunos.map(a => [a.id, a.nome]), meia: true },
+      { n: 'turma_id', r: 'Turma', t: 'select', ops: () => S.turmas.map(t => [t.id, t.nome]), vazio: 'Não se aplica', meia: true },
+      { n: 'data', r: 'Data', t: 'data', obr: true, meia: true },
+      { n: 'categoria', r: 'Categoria', t: 'select', obr: true, ops: () => Object.entries(ROT_OC), meia: true },
+      { n: 'texto', r: 'Registro', t: 'area', obr: true, max: 2000 }
+    ];
+    const pad = o || { data: hojeISO(), categoria: 'geral', aluno_id: ocSel.aluno || '' };
+    abrirDialogo(o ? 'Ocorrência' : 'Nova ocorrência', `
+      ${o ? `<p class="area-nota">Registrada por <strong>${esc(professorNome(o.registrado_por))}</strong> em ${dataHoraBR(o.criado_em)}${o.atualizado_em && o.atualizado_em !== o.criado_em ? ` · última edição em ${dataHoraBR(o.atualizado_em)}` : ''}</p>` : ''}
+      <form class="form area-form area-form--grade" data-form-oc novalidate>
+      ${campos.map(c => campoHTML(c, pad[c.n])).join('')}
+      <div class="form-alert form-alert--error" data-form-erro role="alert" hidden></div>
+      <div class="admin-modal__botoes" style="margin-top:0">${o ? '<button class="btn btn--danger" type="button" data-oc-apagar>Excluir</button>' : ''}
+        <button class="btn btn--outline" type="button" data-dlg-fechar>Cancelar</button><button class="btn btn--blue" type="submit">${o ? 'Salvar alterações' : 'Registrar'}</button></div></form>`);
+    const form = $('[data-form-oc]', dlg);
+    const selAluno = $('[name="aluno_id"]', form), selTurma = $('[name="turma_id"]', form);
+    if (!o) selAluno.addEventListener('change', () => { const a = S.alunos.find(x => x.id === selAluno.value); if (a && a.turma_id && !selTurma.value) selTurma.value = a.turma_id; });
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const v = lerCampos(form, campos);
+      if (!validarCampos(form, campos, v)) return;
+      await ocupado(form, async () => {
+        const q = o ? db.from('ocorrencias').update(v).eq('id', o.id) : db.from('ocorrencias').insert(v);
+        const { data, error } = await q.select().single();
+        if (error) throw error;
+        if (o) Object.assign(o, data); else S.ocorrencias.push(data);
+        dlg.close(); avisoOk(o ? 'Ocorrência atualizada.' : 'Ocorrência registrada.'); desenhar();
+      });
+    });
+    const ap = $('[data-oc-apagar]', dlg);
+    if (ap) ap.addEventListener('click', async () => {
+      dlg.close();
+      if (!await P().confirmar({ titulo: 'Excluir esta ocorrência?', texto: 'O registro sai do histórico do aluno. Não dá para desfazer.', botao: 'Excluir' })) return;
+      const { error } = await db.from('ocorrencias').delete().eq('id', o.id);
+      if (error) return P().alerta(statusEl, 'erro', P().traduzErro(error));
+      S.ocorrencias = S.ocorrencias.filter(x => x.id !== o.id);
+      avisoOk('Ocorrência excluída.'); desenhar();
+    });
+  }
+
+  /* ---------- MATRÍCULAS: histórico e conversão ---------- */
+  function matriculaExtraHTML(p) {
+    const hist = (S.preHist || []).filter(h => h.pre_matricula_id === p.id).sort((a, b) => a.criado_em.localeCompare(b.criado_em));
+    const aluno = p.aluno_id && S.alunos.find(a => a.id === p.aluno_id);
+    return `
+      <h3 class="area-sub">Matrícula</h3>
+      ${aluno ? `<p class="area-nota">Convertida em aluno: <button class="area-link" type="button" data-aluno="${esc(aluno.id)}">${esc(aluno.nome)}</button>${aluno.turma_id ? ' · ' + esc(turmaNome(aluno.turma_id)) : ' · sem turma'}</p>`
+        : p.aluno_id ? '<p class="area-nota">Convertida em aluno (cadastro removido depois).</p>'
+        : `<form class="form area-form area-form--grade" data-form-conv novalidate>
+            <div class="field area-meia"><label for="conv-turma">Turma do novo aluno</label><select class="select" id="conv-turma"><option value="">Sem turma por enquanto</option>${S.turmas.filter(t => t.ativa).map(t => `<option value="${esc(t.id)}">${esc(t.nome)}</option>`).join('')}</select></div>
+            <div class="field area-meia" style="align-self:end"><button class="btn btn--blue" type="submit">Converter em aluno</button></div>
+            <p class="field__hint area-ficha__largo">Cria o cadastro do aluno com os dados da pré-matrícula e muda o status para Matriculado. Se já existir um aluno com o mesmo nome e data de nascimento, o cadastro existente é reaproveitado.</p>
+            <div class="form-alert form-alert--error" data-form-erro role="alert" hidden></div></form>`}
+      <h3 class="area-sub">Histórico de status</h3>
+      ${hist.length ? `<ul class="area-historico">${hist.map(h => `<li><time datetime="${esc(h.criado_em)}">${dataHoraBR(h.criado_em)}</time><span class="area-texto">${h.status_anterior ? `${esc(ROTULOS.pre[h.status_anterior] || h.status_anterior)} → ` : 'Recebida como '}<strong>${esc(ROTULOS.pre[h.status_novo] || h.status_novo)}</strong>${h.alterado_por ? ' · ' + esc(professorNome(h.alterado_por)) : ''}</span></li>`).join('')}</ul>` : vazio('Sem mudanças de status registradas.')}`;
+  }
+  function ligarConversao(p) {
+    const form = $('[data-form-conv]', dlg);
+    if (!form) return;
+    form.addEventListener('submit', async (ev) => {
+      ev.preventDefault();
+      const turmaId = $('#conv-turma', form).value || null;
+      await ocupado(form, async () => {
+        const { data: alunoId, error } = await db.rpc('converter_pre_matricula', { p_pre: p.id, p_turma: turmaId });
+        if (error) throw error;
+        await carregarTudo();
+        dlg.close();
+        avisoOk(`${esc(p.atleta_nome)} agora é aluno${turmaId ? ' da turma ' + esc(turmaNome(turmaId)) : ''}.`);
+        desenhar();
+        return alunoId;
+      });
+    });
+  }
+
   /* ---------- utilidades de interface ---------- */
   function abrirDialogo(titulo, corpo) {
     $('[data-dlg-titulo]', dlg).innerHTML = titulo;
@@ -4257,6 +4673,17 @@ window.VERTICE_DB = (function () {
     if ((x = b('[data-avaliacao]'))) return abrirAvaliacao(x.dataset.avaliacao);
     if ((x = b('[data-pre]'))) return abrirPre(x.dataset.pre);
     if (b('[data-nova-solicitacao]')) return novaSolicitacao();
+    if (b('[data-fq-todos]')) { $$('.fq-op--presente input', raiz).forEach(i => { i.checked = true; }); return; }
+    if ((x = b('[data-fq-hist]'))) return historicoFrequencia(x.dataset.fqHist);
+    if ((x = b('[data-ev]'))) return abrirEvento(x.dataset.ev);
+    if ((x = b('[data-cal-novo]'))) return abrirEvento(null, x.dataset.calNovo);
+    if ((x = b('[data-cal-mover]'))) return moverCalendario(Number(x.dataset.calMover));
+    if (b('[data-cal-hoje]')) { cal.ref = null; return desenhar(); }
+    if ((x = b('[data-cal-modo]'))) { cal.modo = x.dataset.calModo; return desenhar(); }
+    if ((x = b('[data-cal-semana]'))) { cal.modo = 'semana'; cal.ref = new Date(x.dataset.calSemana + 'T12:00:00'); return desenhar(); }
+    if (b('[data-oc-nova]')) return abrirOcorrencia(null);
+    if ((x = b('[data-oc]'))) return abrirOcorrencia(x.dataset.oc);
+    if ((x = b('[data-oc-cat]'))) { ocSel.cat = x.dataset.ocCat; return desenhar(); }
     if (b('[data-cad-novo]')) return abrirCadastro(filtros.cad, null);
     if ((x = b('[data-cad-editar]'))) return abrirCadastro(filtros.cad, ENT[filtros.cad].lista().find(i => i.id === x.dataset.cadEditar));
     if ((x = b('[data-cad-apagar]'))) return apagarCadastro(filtros.cad, x.dataset.cadApagar);
@@ -4265,8 +4692,11 @@ window.VERTICE_DB = (function () {
   raiz.addEventListener('change', (e) => {
     const li = e.target.closest('[data-unidade]');
     if (li && (e.target.matches('[data-un-status]') || e.target.matches('[data-un-data]'))) return salvarUnidade(li);
+    if (e.target.matches('[data-fq]')) { freqSel[e.target.dataset.fq] = e.target.value; desenhar(); const n = $(`[data-fq="${e.target.dataset.fq}"]`, raiz); n && n.focus(); return; }
+    if (e.target.matches('[data-oc-filtro]')) { ocSel.aluno = e.target.value; desenhar(); $('[data-oc-filtro]', raiz).focus(); return; }
     if (e.target.matches('[data-filtro="alunosTurma"]')) { filtros.alunosTurma = e.target.value; desenhar(); $('[data-filtro="alunosTurma"]', raiz).focus(); }
   });
+  raiz.addEventListener('submit', (e) => { if (e.target.matches('[data-form-freq]')) { e.preventDefault(); salvarFrequencia(e.target); } });
   raiz.addEventListener('input', (e) => {
     if (e.target.matches('[data-filtro="alunosBusca"]')) {
       filtros.alunosBusca = e.target.value;
