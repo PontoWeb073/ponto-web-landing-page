@@ -331,3 +331,4 @@ h3 { font-size: 1.45rem; }
   .faixa-promo #faixa-texto { display: none; }
   .faixa-promo .envolve { padding: .45rem 0; gap: .3rem .8rem; }
 }
+.foto-onda .ilustrativa { top: auto; right: auto; bottom: 52px; left: 50%; transform: translateX(-50%); }
